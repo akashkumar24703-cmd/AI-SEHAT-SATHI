@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="SehatSaathi AI — voice-first health communication in Indian languages.">
+  <title>{{ app_name }} — Your health, your voice</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/styles.css?v=2">
+  <script defer src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SehatSaathi AI home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5.5c-8.5 0-15.4 6.9-15.4 15.4 0 10.8 15.4 22 15.4 22s15.4-11.2 15.4-22C39.4 12.4 32.5 5.5 24 5.5Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11.5 23.5h7l3.2-6.5 5.1 13 3.2-6.5h6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span><strong>SehatSaathi</strong><small>AI • स्वास्थ्य साथी</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="sr-only" for="languageSelect">Choose language</label>
+      <select id="languageSelect" class="language-select" aria-label="Choose language">
+        <option value="hi-IN">हिन्दी</option>
+        <option value="en-IN">English</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="bho-IN">Bhojpuri Hindi</option>
+      </select>
+      <button id="installBtn" class="button button-ghost install-button" hidden type="button">Install app</button>
+      <button id="logoutBtn" class="button button-ghost" hidden type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> CARE THAT LISTENS</div>
+        <h1 id="heroTitle">Your health story,<br><em>in your own words.</em></h1>
+        <p id="heroText">Bolkar batayein. SehatSaathi aapki baat ko ek simple health summary mein badalne mein madad karega.</p>
+        <div class="trust-row"><span>◉ Hindi + English</span><span>◉ Private by design</span><span>◉ Made for everyone</span></div>
+      </div>
+      <aside class="hero-note" aria-label="SehatSaathi mascot and privacy reminder">
+        <div class="mascot-scene" aria-hidden="true">
+          <span class="mascot-sparkle sparkle-one">✦</span><span class="mascot-sparkle sparkle-two">♥</span>
+          <svg class="kawaii-mascot" viewBox="0 0 180 170" role="img" aria-label="A friendly mint-green healthcare mascot">
+            <path d="M43 68 26 48q-5-7 2-11l18 12M137 68l17-20q5-7-2-11l-18 12" fill="#9ee7d0" stroke="#28243a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="34" y="28" width="112" height="112" rx="38" fill="#9ee7d0" stroke="#28243a" stroke-width="5"/>
+            <path d="M90 48v30M75 63h30" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="68" cy="94" rx="6" ry="8" fill="#28243a"/><ellipse cx="112" cy="94" rx="6" ry="8" fill="#28243a"/>
+            <ellipse cx="54" cy="106" rx="10" ry="6" fill="#ff9fbd"/><ellipse cx="126" cy="106" rx="10" ry="6" fill="#ff9fbd"/>
+            <path d="M81 112q9 10 18 0" fill="none" stroke="#28243a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M59 139v14m62-14v14" stroke="#28243a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M34 88 20 99m126-11 14 11" stroke="#28243a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="mascot-sticker">your care buddy!</span>
+        </div>
+        <div class="hero-note-copy"><div class="note-icon">♡</div>
+          <p class="note-title">Aapki baat, aapki permission.</p>
+          <p class="note-text">Your health summary is saved only after you review and confirm it.</p></div>
+      </aside>
+    </section>
+
+    <section id="authPanel" class="auth-layout" aria-labelledby="authTitle">
+      <div class="auth-intro">
+        <span class="section-kicker">GET STARTED</span>
+        <h2 id="authTitle">Welcome to your health space</h2>
+        <p>Create an account to save your health summaries and share them only with people you choose.</p>
+        <div class="privacy-mini"><span>🔒</span><span>Health details are encrypted before they are stored.</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab active" id="loginTab" role="tab" aria-selected="true" type="button">Sign in</button>
+          <button class="auth-tab" id="registerTab" role="tab" aria-selected="false" type="button">Create account</button>
+        </div>
+        <form id="loginForm" class="stack-form">
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="255" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="10" placeholder="At least 10 characters"></label>
+          <button class="button button-primary button-block" type="submit">Sign in securely</button>
+        </form>
+        <form id="registerForm" class="stack-form" hidden>
+          <label>Your name<input name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Your name"></label>
+          <label>Email address<input name="email" type="email" required maxlength="255" autocomplete="email" placeholder="you@example.com"></label>
+          <label>Create password<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters"></label>
+          <label>I am using SehatSaathi as
+            <select name="role" required><option value="patient">Patient</option><option value="caregiver">Family caregiver</option><option value="doctor">Doctor</option></select>
+          </label>
+          <label>Preferred language
+            <select name="language"><option value="hi-IN">Hindi</option><option value="en-IN">English</option><option value="hinglish">Hinglish</option><option value="bho-IN">Bhojpuri-influenced Hindi</option></select>
+          </label>
+          <label class="checkbox-label"><input id="privacyConsent" type="checkbox" required><span>I understand that my account and health details are used to provide this service, health records are encrypted, and sharing requires separate permission. I can request deletion from my account.</span></label>
+          <button class="button button-primary button-block" type="submit">Create my account</button>
+          <p class="form-footnote">By creating an account, you agree to use this prototype for communication support, not diagnosis or treatment.</p>
+        </form>
+        <p id="authMessage" class="status-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="appPanel" hidden>
+      <div class="welcome-bar">
+        <div><span class="section-kicker" id="roleLabel">PATIENT SPACE</span><h2 id="welcomeName">Namaste!</h2><p id="welcomeSub">Aap apni baat bolkar shuru kar sakte hain.</p></div>
+        <div class="user-chip"><span class="user-avatar" id="userInitial">S</span><span id="userRole">Patient</span></div>
+      </div>
+
+      <nav class="feature-nav" aria-label="Main sections" id="featureNav">
+        <button class="nav-item active" data-target="voiceSection" type="button">🎙️ <span data-i18n="navTalk">Talk</span></button>
+        <button class="nav-item" data-target="recordsSection" type="button">▤ <span data-i18n="navRecords">Health records</span></button>
+        <button class="nav-item patient-only" data-target="shareSection" type="button">♧ <span data-i18n="navShare">Sharing</span></button>
+        <button class="nav-item patient-only" data-target="prescriptionsSection" type="button">▧ <span data-i18n="navPrescriptions">Prescriptions</span></button>
+        <button class="nav-item patient-only" data-target="remindersSection" type="button">◷ <span data-i18n="navReminders">Reminders</span></button>
+        <button class="nav-item" data-target="facilitiesSection" type="button">⌖ <span data-i18n="navNearby">Nearby care</span></button>
+        <button class="nav-item" data-target="historySection" type="button">↺ <span data-i18n="navHistory">Conversation</span></button>
+      </nav>
+
+      <section id="voiceSection" class="app-section active-section">
+        <div class="voice-layout">
+          <div class="voice-card">
+            <div class="voice-card-top"><span class="section-kicker" data-i18n="voiceHeading">VOICE ASSISTANT</span><span class="online-pill"><i></i> <span data-i18n="voiceReady">Ready to listen</span></span></div>
+            <p class="assistant-greeting" id="assistantGreeting">Namaste! Main SehatSaathi AI hoon. Aap batayein, aapko kya pareshani ho rahi hai?</p>
+            <p class="assistant-hint" id="assistantHint">You can speak naturally in Hindi, English or a mix of both.</p>
+            <label class="checkbox-label consent-choice"><input id="voiceProcessingConsent" type="checkbox"><span>I agree that my browser may process microphone audio for speech recognition. The recognized words appear on screen and are automatically sent to Google Gemini after a short pause; I can edit them or choose Speak again before sending. Gemini receives the transcript to prepare AI replies and generated voice audio. Conversation text is stored in encrypted history. Health records, sharing changes and medicine reminders are written only after I hear the details and give a clear spoken confirmation.</span></label>
+            <button id="startVoiceBtn" class="mic-button" type="button" aria-label="Start SehatSaathi live voice agent">
+              <span class="mic-ring"></span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="17" rx="5" fill="currentColor"/><path d="M7 15v1a9 9 0 0 0 18 0v-1M16 25v4m-5 0h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <p class="mic-label" id="micLabel">Tap to talk to SehatSaathi</p>
+            <div class="mic-actions"><button id="pauseVoiceBtn" class="button button-ghost" type="button" disabled>Pause microphone</button><button id="stopVoiceBtn" class="button button-ghost" type="button" disabled>End conversation</button></div>
+            <p class="microphone-status" id="microphoneStatus" role="status" aria-live="polite">Microphone is off until you start.</p>
+            <div class="agent-live-box">
+              <div class="agent-live-head"><strong>Live conversation</strong><span id="agentConnectionState" class="agent-state">Not connected</span></div>
+              <div id="agentLiveTranscript" class="agent-live-transcript" role="log" aria-live="polite" aria-relevant="additions text"><p class="agent-transcript-empty">Aap bolenge to yahan conversation ka text dikhega.</p></div>
+              <div id="transcriptReview" class="transcript-review" hidden>
+                <label for="recognizedText"><strong>Check what I heard</strong><span>Your words appear before Gemini receives them. They send automatically after a short pause; edit them to stop auto-send.</span></label>
+                <textarea id="recognizedText" rows="3" maxlength="3000" autocomplete="off"></textarea>
+                <div class="transcript-review-actions"><button id="confirmTranscriptBtn" class="button button-primary" type="button">Send now</button><button id="repeatTranscriptBtn" class="button button-ghost" type="button">Speak again</button></div>
+                <p id="transcriptReviewHint" class="status-message" role="status" aria-live="polite">You can review, edit, send now or speak again.</p>
+              </div>
+              <form id="voiceTextForm" class="voice-text-form">
+                <label class="sr-only" for="voiceTextInput">Type a message to SehatSaathi</label>
+                <input id="voiceTextInput" maxlength="1500" placeholder="Or type here if speaking is difficult…" autocomplete="off">
+                <button id="sendVoiceTextBtn" class="button button-secondary" type="submit" disabled>Send</button>
+              </form>
+              <p class="agent-live-note">You can pause the microphone, change languages, or stop at any time. Confirmed speech is checked for emergency warning phrases before it is sent to Gemini. The agent does not diagnose or prescribe.</p>
+            </div>
+          </div>
+          <aside class="voice-side">
+            <section class="anatomy-card" aria-labelledby="anatomyTitle">
+              <div class="anatomy-card-head">
+                <div><span class="section-kicker">INTERACTIVE 3D</span><h3 id="anatomyTitle">Explore human anatomy</h3></div>
+                <span id="anatomyStatus" class="anatomy-status" role="status">Loading model…</span>
+              </div>
+              <p class="anatomy-help">Rotate the model and click a visible body structure. SehatSaathi will explain the selected part in your chosen language.</p>
+              <div class="anatomy-viewer-shell">
+                <iframe id="anatomyViewer" src="" title="Animated Full Human Body Anatomy 3D model by AVRcontent on Sketchfab" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <div class="anatomy-selection" aria-live="polite">
+                <span>Selected body part</span>
+                <strong id="anatomySelectedPart">None selected</strong>
+              </div>
+              <p id="anatomyStatusMessage" class="anatomy-status-message" role="status" aria-live="polite">Tap a body structure in the 3D model. Start the microphone to hear the explanation.</p>
+              <div class="anatomy-quick-picks" aria-label="Common anatomy parts">
+                <button type="button" data-anatomy-part="Brain">Brain</button>
+                <button type="button" data-anatomy-part="Heart">Heart</button>
+                <button type="button" data-anatomy-part="Lungs">Lungs</button>
+                <button type="button" data-anatomy-part="Liver">Liver</button>
+                <button type="button" data-anatomy-part="Digestive system">Digestive</button>
+                <button type="button" data-anatomy-part="Skeleton and bones">Bones</button>
+                <button type="button" data-anatomy-part="Muscular system">Muscles</button>
+                <button type="button" data-anatomy-part="Circulatory system">Blood vessels</button>
+                <button type="button" data-anatomy-part="Urinary system">Urinary</button>
+                <button type="button" data-anatomy-part="Eyes">Eyes</button>
+                <button type="button" data-anatomy-part="Diaphragm">Diaphragm</button>
+                <button type="button" data-anatomy-part="Skin">Skin</button>
+              </div>
+              <div class="anatomy-credit">3D model: <a href="https://sketchfab.com/3d-models/animated-full-human-body-anatomy-9b0b079953b840bc9a13f524b60041e4" target="_blank" rel="noopener noreferrer">Animated Full Human Body Anatomy</a> by <a href="https://sketchfab.com/AVRcontent" target="_blank" rel="noopener noreferrer">AVRcontent</a> on <a href="https://sketchfab.com" target="_blank" rel="noopener noreferrer">Sketchfab</a>.</div>
+            </section>
+            <div class="safety-card"><div class="safety-icon">✚</div><div><strong>Need urgent help?</strong><p>If there may be an emergency, do not wait for this app.</p><a href="tel:112">Call 112</a><span class="call-separator">or</span><a href="tel:108">108 ambulance</a></div></div>
+            <div class="tip-card"><strong>For clearer voice input</strong><ul><li>Speak one sentence at a time.</li><li>Move to a quieter place if possible.</li><li>Review the text before confirming.</li></ul></div>
+          </aside>
+        </div>
+
+        <div id="flowPanel" class="flow-panel" hidden>
+          <div class="flow-header"><div><span class="section-kicker" id="flowStepLabel">STEP 1 OF 4</span><h3 id="flowQuestion">What is troubling you today?</h3></div><span class="flow-counter" id="flowCounter">1 / 4</span></div>
+          <div class="progress-track"><span id="flowProgress"></span></div>
+          <label class="transcript-label" for="answerText" data-i18n="transcriptLabel">Review or correct what was heard</label>
+          <textarea id="answerText" rows="3" maxlength="3000" placeholder="Your words will appear here…"></textarea>
+          <div class="flow-controls"><button id="recordAnswerBtn" class="button button-secondary" type="button" data-i18n="recordAnswer">🎙 Record answer</button><button id="confirmAnswerBtn" class="button button-primary" type="button" data-i18n="confirmContinue">Confirm and continue</button><button id="skipAnswerBtn" class="button button-ghost" type="button" data-i18n="skipAnswer">Not reported / Skip</button></div>
+          <p id="flowStatus" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="emergencyAlert" class="emergency-alert" role="alert" hidden>
+          <div class="alert-heading"><span class="alert-symbol">!</span><div><span class="section-kicker">SAFETY ALERT</span><h3 id="emergencyTitle">Possible emergency</h3></div></div>
+          <p id="emergencyMessage"></p>
+          <div class="emergency-actions"><a href="tel:112" class="button button-danger">Call 112</a><a href="tel:108" class="button button-danger-outline">Call 108 ambulance</a></div>
+          <p class="alert-note">This is a precautionary keyword alert, not a diagnosis. Please seek qualified medical help immediately.</p>
+        </div>
+
+        <div id="summaryPanel" class="summary-panel" hidden>
+          <div class="summary-head"><div><span class="section-kicker" data-i18n="summaryKicker">YOUR HEALTH SUMMARY</span><h3 data-i18n="summaryHeading">Please review each detail</h3></div><span class="review-badge">Review before saving</span></div>
+          <div class="summary-fields">
+            <label><span data-i18n="fieldSymptoms">What you reported</span><textarea id="sumSymptoms" rows="2"></textarea></label>
+            <label><span data-i18n="fieldDuration">How long</span><textarea id="sumDuration" rows="2"></textarea></label>
+            <label><span data-i18n="fieldSeverity">Severity</span><textarea id="sumSeverity" rows="2"></textarea></label>
+            <label><span data-i18n="fieldOther">Other details</span><textarea id="sumOther" rows="2"></textarea></label>
+          </div>
+          <p class="summary-disclaimer" data-i18n="summaryDisclaimer">This summary only records your answers. It does not identify a disease or recommend treatment. Missing details remain “Not reported”.</p>
+          <div class="summary-actions"><button id="readSummaryBtn" class="button button-secondary" type="button" data-i18n="readSummary">🔊 Read summary aloud</button><button id="editSummaryBtn" class="button button-ghost" type="button" data-i18n="editAnswers">Edit answers</button><button id="saveSummaryBtn" class="button button-primary" type="button" data-i18n="saveSummary">I confirm — save summary</button></div>
+          <p id="summaryStatus" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="recordsSection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">HEALTH RECORDS</span><h2>Shared and saved summaries</h2><p>Doctors and caregivers can see only records the patient has shared.</p></div><button id="refreshRecordsBtn" class="button button-secondary" type="button">Refresh</button></div>
+        <div id="recordsList" class="record-list"><div class="empty-state">No health summaries to show yet.</div></div>
+      </section>
+
+      <section id="shareSection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">YOUR PERMISSION CONTROLS</span><h2>Share a health summary</h2><p>Sharing is optional. You can revoke access whenever you choose.</p></div></div>
+        <div class="two-column">
+          <form id="shareForm" class="panel-card stack-form">
+            <label>Summary<select id="shareSummaryId" required><option value="">Choose a saved summary</option></select></label>
+            <label>Recipient email<input id="shareEmail" type="email" required placeholder="caregiver@example.com"></label>
+            <label>Recipient role<select id="shareRole"><option value="caregiver">Family caregiver</option><option value="doctor">Doctor</option></select></label>
+            <label class="checkbox-label"><input id="shareConsent" type="checkbox" required><span>I explicitly agree to share this selected summary with this person.</span></label>
+            <button class="button button-primary" type="submit">Share selected summary</button>
+            <p id="shareStatus" class="status-message" role="status"></p>
+          </form>
+          <div class="panel-card"><h3>Active and past permissions</h3><div id="shareList" class="compact-list"><p class="muted">No sharing permissions yet.</p></div></div>
+        </div>
+      </section>
+
+      <section id="prescriptionsSection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">GEMINI VISION · PRESCRIPTION VAULT</span><h2>Your prescription, made easier to review.</h2><p>Gemini AI reads the uploaded image or PDF and organizes only the details it can see. You stay in control of every medicine detail.</p></div><span class="rx-ai-sticker">✦ AI reading buddy</span></div>
+        <div class="two-column rx-workspace">
+          <form id="prescriptionForm" class="panel-card stack-form rx-upload-card">
+            <div class="rx-card-heading"><span class="rx-icon">✿</span><div><h3>Upload prescription</h3><p>JPG, PNG, WEBP or PDF · Max 8 MB</p></div></div>
+            <label class="rx-file-label" for="prescriptionFile"><span class="rx-upload-icon">＋</span><strong>Choose your prescription</strong><small>Pick a clear photo or PDF from your device</small><input id="prescriptionFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" required></label>
+            <label class="checkbox-label rx-consent"><input id="prescriptionAiConsent" type="checkbox" required><span>I agree to send this prescription to Google Gemini AI for reading. This may contain sensitive health information. The AI result is stored securely with my account and is not verified medical advice.</span></label>
+            <button class="button button-primary" type="submit">✦ Read with Gemini AI</button>
+            <p id="prescriptionStatus" class="status-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="panel-card rx-analysis-card">
+            <div class="rx-card-heading"><span class="rx-icon rx-icon-lilac">✎</span><div><h3>AI reading · editable</h3><p>Check every field against your original</p></div></div>
+            <textarea id="prescriptionAnalysis" rows="14" placeholder="Your AI reading will appear here after upload. Unclear handwriting should be checked with a qualified healthcare professional."></textarea>
+            <p id="prescriptionAnalysisMeta" class="small-muted">No prescription analyzed in this session.</p>
+            <div class="rx-safety-note"><strong>Human check required</strong><span>Never create a reminder from unclear AI output. Confirm the medicine, dose and timing with the original prescription or a qualified healthcare professional.</span></div>
+          </div>
+        </div>
+        <div class="panel-card reminder-form-wrap">
+          <h3>Create a reminder from confirmed prescription details</h3>
+          <form id="reminderForm" class="stack-form">
+            <label>Prescription<select id="reminderPrescriptionId" required><option value="">Upload a prescription first</option></select></label>
+            <div class="form-grid"><label>Medicine name<input id="medicineName" required maxlength="160"></label><label>Dose as written<input id="medicineDosage" required maxlength="160" placeholder="Enter exactly as prescribed"></label></div>
+            <label>Instructions<input id="medicineInstructions" maxlength="500" placeholder="Only if written on prescription; otherwise Not reported"></label>
+            <label>Reminder times (24-hour HH:MM, comma separated)<input id="medicineTimes" required placeholder="08:00, 20:00"></label>
+            <label class="checkbox-label"><input id="medicineConfirmed" type="checkbox" required><span>I checked the medicine name, dose and timing against the original prescription or with a qualified professional.</span></label>
+            <button class="button button-primary" type="submit">Save reminder</button>
+            <p id="reminderFormStatus" class="status-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="remindersSection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">MEDICATION SCHEDULE</span><h2>Your reminders</h2><p>Reminders use only the details you confirmed. This prototype alerts while the app is open.</p></div><button id="refreshRemindersBtn" class="button button-secondary" type="button">Refresh</button></div>
+        <div id="remindersList" class="record-list"><div class="empty-state">No reminders created.</div></div>
+      </section>
+
+      <section id="facilitiesSection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">NEARBY HEALTHCARE</span><h2>Find care near you</h2><p>Your location is requested only when you press the button. It is not saved by SehatSaathi.</p></div></div>
+        <div class="panel-card location-card"><div><h3>Use your current location</h3><p class="muted">Nearby facility data is provided by OpenStreetMap contributors and may be incomplete.</p></div><button id="findFacilitiesBtn" class="button button-primary" type="button">⌖ Find nearby facilities</button></div>
+        <div id="facilityStatus" class="status-message" role="status" aria-live="polite"></div>
+        <div id="facilityList" class="facility-grid"></div>
+      </section>
+
+      <section id="historySection" class="app-section" hidden>
+        <div class="section-heading"><div><span class="section-kicker">YOUR CONVERSATION</span><h2>Recent conversation history</h2><p>Messages are encrypted before they are saved. Audio can be replayed while it remains in this session.</p></div><div class="record-actions"><button id="clearHistoryBtn" class="button button-ghost" type="button">Clear history</button><button id="deleteAccountBtn" class="button button-danger-outline" type="button">Delete my data</button></div></div>
+        <div id="historyList" class="history-list"><div class="empty-state">No conversation yet.</div></div>
+      </section>
+    </section>
+
+    <section class="disclaimer-band"><span>ⓘ</span><p><strong>Important:</strong> SehatSaathi AI is a communication and record-keeping aid. It does not diagnose conditions, prescribe medicines, or replace a qualified healthcare professional. In an emergency, call <a href="tel:112">112</a> or <a href="tel:108">108</a>.</p></section>
+  </main>
+  <footer class="site-footer"><span>© 2026 SehatSaathi AI</span><span>Built for clearer conversations, with your consent.</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
